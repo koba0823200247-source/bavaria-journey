@@ -113,7 +113,7 @@ const SPOTS=[
 ['viktualienmarkt','munich','ヴィクトアーリエン市場','Viktualienmarkt','markt','チーズ、はちみつ、ソーセージの店が並ぶ食の市場です。','1807年に始まった、街の台所です。','少しずつ味見や買い物ができ、昼食にも向いています。','60分','無料','Marienplatz駅から徒歩3分','日曜と祝日は休み。冬は早く閉まる店もあります。',U.mtr],
 ['englischer','munich','英国庭園','Englischer Garten','garten','街の中に広がる大きな公園。丘の上のあずまやが目印です。','1789年に造られた、ドイツでも早い時期の市民公園です。','川のサーフィンや、丘からの塔の眺めを楽しめます。','60〜90分','無料','U3、U6のUniversität駅から徒歩10分','2月の日没は17時30分ごろ。暗くなる前に出ましょう。',U.mtr],
 ['nymphenburg','munich','ニンフェンブルク宮殿','Schloss Nymphenburg','nymphenburg','バイエルン王家の夏の宮殿。広い庭園は散歩だけでも楽しめます。','1664年に建設が始まりました。ノイシュヴァンシュタイン城を建てたルートヴィヒ2世は、ここで生まれました。','白鳥の城を見る前後に訪ねると、王の物語がつながります。','90分','宮殿は大人10€。冬は10時〜16時','中央駅からトラム17番「Schloss Nymphenburg」','トラムは工事で変わることがあるため、当日にMVVで確認を。庭園内の小さな館は冬の間閉まります。写真は2月に撮影されたものです。',U.nym],
-['bmw','munich','BMW Welt','BMW Welt','bmw','最新の車とバイクを間近で見られる展示館。雨の日にも向いています。','2007年に開館。隣に歴史をたどるBMW Museum（有料）があります。','夜の照明が美しく、夕方に訪ねるのがおすすめです。','60〜90分','無料。Museumは有料で月曜休み','U3のOlympiazentrum駅から徒歩5分','Museumでは現金を使えません。',U.bmw],
+['bmw','munich','BMW Welt','BMW Welt','bmw','最新の車とバイクを間近で見られる展示館。雨の日にも向いています。','2007年に開館。隣に歴史をたどるBMW Museum（有料）があります。','夜の照明が美しく、夕方に訪ねるのがおすすめです。','60〜90分','無料。Museumは有料で月曜休み','U3のOlympiazentrum駅から徒歩5分','Museumでは現金を使えません。BMW Weltの中の店は2027年3月27日ごろまで改装で休みです。買い物は博物館の売店（火〜日 10〜18時）へ。',U.bmw],
 ['mirabell','salzburg','ミラベル庭園','Mirabellgarten','mirabell','庭園の先に城塞を望む、街を代表する眺めです。','1606年に大司教が建てた宮殿の庭です。映画の撮影にも使われました。','駅から旧市街へ歩く途中にあり、寄り道せずに見られます。','30分','無料','ザルツブルク中央駅から徒歩約15分','写真は暖かい季節のものです。2月は花壇に花がなく、冬の間は閉じる区画もあります。',U.sinfo],
 ['getreidegasse','salzburg','ゲトライデ通り','Getreidegasse','getreidegasse','鉄細工の看板が頭上に並ぶ、旧市街の細い通りです。','中世からの商店街で、文字が読めない人にもわかるよう絵の看板が使われました。','建物の間の抜け道にも小さな店があります。','30〜60分','無料','ミラベル庭園から徒歩約10分','日曜と祝日は多くの店が休みです。',U.sinfo],
 ['mozart','salzburg','モーツァルトの生家','Mozarts Geburtshaus','mozart','黄色い建物の3階（日本式の4階）で、モーツァルトが生まれました。','1756年1月27日にここで誕生。直筆の手紙や楽器が展示されています。','家族がどんな部屋で暮らしたのかを、実際の広さで感じられます。','60分','大人18€、毎日9時〜17時30分','ゲトライデ通り9番','最後の入場は閉館の30分前です。携帯電話で読む解説があります。',U.moz],
@@ -220,24 +220,36 @@ const MATCHES=[['2027-02-07','2月7日（日）15:30','SVエルファースベ�
 const CREDITS=[["alpsee", "Diego Delso", "CC BY-SA 4.0", "Alpsee y Hohenschwangau, Schwangau, Alemania, 2015-02-15, DD 18.JPG"], ["coloman", "Diego Delso", "CC BY-SA 4.0", "Iglesia de San Colmano, Schwangau, Alemania, 2015-02-15, DD 15.JPG"], ["fuessen", "GFreihalter", "CC BY-SA 4.0", "Füssen Hohes Schloss Hoffassaden 022.jpg"], ["lechfall", "kaʁstn, Any1s", "CC BY-SA 3.0 de", "Füssen, Lechfall, stitch-01-09.jpg"], ["eibsee", "mendhak", "CC BY-SA 2.0", "Eibsee (49241129673).jpg"], ["makartsteg", "Michielverbeek", "CC BY-SA 4.0", "Salzburg, stadszicht vanaf der Makartsteg met der Festung Hohensalzburg Dm60894 panorama1 foto2 2017-08-13 16.21.jpg"], ["moenchsberg", "Leonhard Lenz", "CC0", "Salzburger Altstadt (links) seen from Mönchsberg Museum der Moderne 2023-09-27 03.jpg"], ["hero", "Diego Delso", "CC BY-SA 4.0", "Neuschwanstein, Schwangau, Alemania, 2015-02-15, DD 45.JPG"], ["marienbruecke", "Wilfredo Rodríguez", "CC0", "Neuschwanstein Castle 2024-02.jpg"], ["rathaus", "Thomas Wolf, www.foto-tw.de", "CC BY-SA 3.0 de", "Stadtbild München.jpg"], ["salzburg", "Max Dawncat", "CC BY 2.0", "2018 - May - Salzach River at night in Salzburg.jpg"], ["festung", "Florian Fuchs", "CC BY 3.0", "Festung Hohensalzburg bei Dämmerung-2.jpg"], ["marienplatz", "Christoph Braun", "CC0", "2019-11-16, Glockenspiel, Neues Münchner Rathaus, IMG 7463 edit Christoph Braun.jpg"], ["frauenkirche", "Martin Falbisoner", "CC BY-SA 4.0", "Frauenkirche Munich, March 2018.jpg"], ["garten", "Martin Falbisoner", "CC BY-SA 3.0", "Monopteros in February 2013.JPG"], ["bmw", "Martin Falbisoner", "CC BY-SA 3.0", "BMW-Welt at night.JPG"], ["nymphenburg", "Flocci Nivis", "CC BY 4.0", "20230209 Nymphenburg Palace 11.jpg"], ["arena", "Flocci Nivis", "CC BY 4.0", "20201229 Allianz Arena 03.jpg"], ["mirabell", "Clemens Stockner", "CC BY-SA 4.0", "Salzburg Mirabell 01.jpg"], ["getreidegasse", "Diego Delso", "CC BY-SA 4.0", "Calle Getreide, Salzburgo, Austria, 2019-05-19, DD 57.jpg"], ["mozart", "Diego Delso", "CC BY-SA 4.0", "Fachada de la casa natal de Mozart, Salzburgo, Austria, 2019-05-19, DD 56.jpg"], ["markt", "Kritzolina", "CC BY-SA 4.0", "Käse auf dem Viktualienmarkt München 03.jpg"], ["seife", "Kritzolina", "CC BY-SA 4.0", "Waren am Honighäusle am Viktualienmarkt München 03.jpg"], ["mozartkugel", "Roberta F.", "CC BY-SA 3.0", "Original Salzburger Mozartkugel Fürst 2009.jpg"], ["gipfelkreuz", "Rémih", "CC BY-SA 4.0", "Tyrolean summit cross Zugspitze.jpg"], ["zugspitze", "Kauk0r", "CC BY-SA 3.0", "Zugspitzmassiv Winter Wolken.JPG"], ["seilbahn", "Niclas Weber", "CC BY-SA 4.0", "Kabine auf Stütze.jpg"], ["zahnradbahn", "Frank Nowotny", "CC BY-SA 4.0", "Bayerische Zugspitzbahn Zug.jpg"], ["sbahn", "GeenaMarweg", "CC BY-SA 4.0", "S-Bahn München Flughafen.jpg"], ["schnitzel", "Dr. Bernd Gross", "CC BY-SA 3.0 de", "Wiener Schnitzel in Wachwitz (1).JPG"], ["weisswurst", "Burkhard Mücke", "CC BY-SA 4.0", "Weisswurst of Bavaria with Prezels.jpg"], ["haxe", "N509FZ", "CC BY-SA 4.0", "Schweinshaxe at Der Landgraf, Fangzhuang (20211001174341).jpg"], ["brezel", "Tim Reckmann", "CC BY 2.0", "2014 Laugenbrezel.jpg"], ["schmarrn", "Superchilum", "CC BY 4.0", "Kaiserschmarrn with fruits 02.jpg"], ["strudel", "Geolina163", "CC BY-SA 4.0", "Café Sperl Apfelstrudel.jpg"], ["obatzda", "MOs810", "CC BY-SA 4.0", "Wyszak Szczecin (1) Obatzda.jpg"]];
 
 /* お土産と買い物。営業時間は、店の公式サイトか駅の公式ページで確かめたものだけを載せています */
-const CITY={munich:'ミュンヘン',salzburg:'ザルツブルク',castle:'城とフュッセン'};
+const CITY={munich:'ミュンヘン',salzburg:'ザルツブルク',castle:'城とフュッセン',airport:'空港'};
 const SHOPS=[
 ['beck','Ludwig Beck','ルートヴィヒ・ベック','munich','Marienplatz 11, München','マリエン広場に面した百貨店','文具、香水、生地、レコード。5階（ドイツ式の4階）には宮廷窯ニンフェンブルクの磁器もあります。1か所で選ぶならここです。','月〜土 10〜20時','https://kaufhaus.ludwigbeck.de/service/unsere-oeffnungszeiten'],
 ['dallmayr','Dallmayr','ダルマイヤー','munich','Dienerstraße 14-15, München','マリエン広場から徒歩2分','コーヒー、紅茶、チョコレートがそろう高級食料品店。店内を見るだけでも楽しめます。','月〜木・土 9時30分〜19時、金 19時30分まで','https://dallmayr.com/de/delikatessenhaus'],
 ['kustermann','Kustermann','クスターマン','munich','Viktualienmarkt 8, München','ヴィクトアーリエン市場のすぐ横','200年以上続く台所用品の店。鍋、包丁、焼き型、布巾がずらりと並びます。','月〜土 10〜19時','https://www.kustermann.de/Das-Haus/Anfahrt-OEffnungszeiten'],
 ['manufactum','Manufactum','マヌファクトゥム','munich','Dienerstraße 12, München','ダルマイヤーの隣','長く使える道具だけを集めた店。ブラシ、文具、石けんが人気です。パン屋も併設しています。','月〜土 9時30分〜20時','https://www.manufactum.ch/manufactum-muenchen-c199359'],
 ['seidl','Elly Seidl','エリー・ザイドル','munich','Am Kosttor 2, München','ホフブロイハウスから徒歩1分','100年以上続く手作りチョコレートの店。箱に好きな味を詰めてもらえます。','月〜金 9時〜18時30分、土 9時30分〜14時','https://ellyseidl.de/alle-filialen/elly-seidl-muenchen-kosttor'],
-['servus','servus.heimat','セルブス・ハイマート','munich','Sendlinger Straße 1, München','マリエン広場から徒歩2分','首を振るダックスフントなど、バイエルンの定番を今風にした雑貨の店です。','','https://servusheimat.com/'],
+['servus','servus.heimat','セルブス・ハイマート','munich','Sendlinger Straße 1, München','マリエン広場から徒歩2分','首を振るダックスフントなど、バイエルンの定番を今風にした雑貨の店です。','月〜土 10〜19時','https://servusheimat.com/'],
 ['krug','Max Krug','マックス・クルーク','munich','Neuhauser Straße 2, München','マリエン広場に近い歩行者通り','鳩時計、くるみ割り人形、ビールジョッキ。昔ながらの土産がそろいます。','','https://www.munich.travel/en/topics/shopping-design/munich-souvenir-shops'],
 ['fcbshop','FC Bayern Store','FCバイエルンの公式ショップ','munich','Orlandostraße 1, München','ホフブロイハウスの隣','ユニフォーム、マフラー、小物。試合の前に買っておくと、当日が身軽です。','月〜土 10〜19時','https://fcbayern.com/store/de-de/i/stores'],
 ['loden','Lodenfrey','ローデンフライ','munich','Maffeistraße 7, München','フラウエン教会の裏','民族衣装とローデン（圧縮した羊毛）の老舗。見るだけでも歓迎される百貨店です。','月〜土 10〜19時','https://www.lodenfrey.com/Oeffnungszeiten'],
 ['viktu','Viktualienmarkt','ヴィクトアーリエン市場','munich','Viktualienmarkt, München','マリエン広場から徒歩3分','はちみつ、はちみつ石けん、香辛料、チーズ。屋台ごとに休みが違い、日曜は休みです。','','https://www.munich.travel/en'],
 ['edeka','Edeka Ernst','中央駅のスーパー','munich','München Hauptbahnhof','地下、S-Bahnの改札階（Arnulfstraße側）','マスタード、チョコ、お茶、グミをまとめ買い。日曜と祝日も開いています。','月〜金 7〜23時、土日祝 8〜23時','https://www.bahnhof.de/muenchen-hbf/einkaufen-und-essen/edeka-ernst'],
+['honig','Honighäus’l','ホーニヒホイスル','munich','Viktualienmarkt, Abteilung I, Stand 1/2, München','市場のビアガーデンの向かい','1995年からのはちみつの店。小瓶、石けん、リップ、ハンドクリームまでそろい、お土産を一度に選べます。','月〜金 9〜18時、土 9〜17時','https://honighaeusel.de/'],
+['dm','dm-drogerie markt','dm（ドラッグストア）','munich','Karlsplatz 25, München','中央駅とマリエン広場の間、シュタッフス','入浴剤、ハンドクリーム、ハーブティーが安くそろいます。職場に配る品はここが一番楽です。風邪薬や痛み止めは、薬局（Apotheke）で買います。','月〜金 9〜20時、土 9時30分〜20時','https://www.dm.de/store/d1dl/muenchen/karlsplatz-25'],
+['bmwshop','BMW Museum Shop','BMW博物館の売店','munich','Am Olympiapark 2, München','BMW Weltの向かい、博物館の中','BMW Weltの中の店は、2027年1月7日から3月27日ごろまで改装で休みです。この期間は博物館の売店を使います。','火〜日 10〜18時','https://www.bmw-welt.com/de/shops/uebersicht.html'],
 ['fuerst','Konditorei Fürst','フュルスト','salzburg','Getreidegasse 47, Salzburg','ゲトライデ通りの西の端。本店はBrodgasse 13','モーツァルトクーゲルを生んだ菓子店。青と銀の包みが元祖で、買えるのは自社の店だけです。','月〜土 10〜18時。日曜は時期による','https://www.original-mozartkugel.com/de/standorte/getreidegasse'],
 ['sporer','Sporer','シュポーラー','salzburg','Getreidegasse 39, Salzburg','ゲトライデ通り','1903年からの酒店。小瓶のリキュールやオレンジのパンチが選べます。','月〜金 10〜19時、土 9〜17時','https://sporer.at/kontakt'],
 ['xmas','Christmas in Salzburg','クリスマス・イン・ザルツブルク','salzburg','Judengasse 11, Salzburg','旧市街、モーツァルト広場の近く','一年中、ガラスの飾りと、絵付けした卵が天井まで並びます。','','https://www.salzburg.info/en/travel-info/infos/christmas-in-salzburg_az_14586'],
-['castle','KulturGut Shop','城の中の公式ショップ','castle','Schloss Neuschwanstein','ガイドツアーの出口','城の絵の磁器、布、絵はがき。ツアーに参加した人が最後に通ります。','','https://kulturgut.de/shops/schloss-neuschwanstein'],
-['galeria','Galeria Bavaria','ガレリア・バヴァリア','castle','Reichenstraße 37, Füssen','フュッセン駅から徒歩数分の旧市街','鳩時計、オルゴール、灯りのともる家の置物。帰りの列車を待つ間に寄れます。','','https://www.galeria-bavaria.com/']
+['schatz','Schatz Konditorei','シャッツ','salzburg','Getreidegasse 3, Salzburg','ゲトライデ通りの家をくぐる通路の中','1877年からの小さな菓子店。7卓だけの喫茶もあり、もう一つの手作りモーツァルトクーゲルが買えます。','火〜金 9〜18時、土 8〜17時。月曜は案内が分かれるため確認を','https://www.salzburg.info/de/kulinarik-shopping/traditionsbetriebe/konditorei-schatz'],
+['salz','Salzburg Salz','ザルツブルク・ザルツ','salzburg','Wiener-Philharmoniker-Gasse 3, Salzburg','大学広場の市場のすぐ横','塩の専門店。アルプスの岩塩、香りつきの塩、塩入りチョコレート、塩の入浴剤があります。','','https://www.salzburg-salz.at/'],
+['kirchtag','Kirchtag','キルヒターク','salzburg','Getreidegasse 22, Salzburg','モーツァルトの生家から徒歩1分','1903年からの傘の工房。1本の木から柄と軸を作る、手作りの長い傘が有名です。革の手袋もあります。','月〜金 9時30分〜18時、土 9時30分〜17時','https://www.salzburg.info/de/kulinarik-shopping/traditionsbetriebe/schirmmanufaktur-kirchtag'],
+['gruen','Grünmarkt','グリューンマルクト','salzburg','Universitätsplatz, Salzburg','モーツァルトの生家の裏','1857年からの青空市場。パン、菓子、蒸留酒、木のおもちゃなどが並びます。昼の軽食にも。','月〜金 7〜19時、土 6〜15時。冬は早く閉める屋台もあります','https://www.salzburg.info/de/kulinarik-shopping/maerkte/gruenmarkt'],
+['castle','KulturGut Shop','城の中の公式ショップ','castle','Schloss Neuschwanstein','ガイドツアーの出口','城の絵の磁器、布、絵はがき。ツアーの後、台所を見る手前で通ります。後から戻れないので、ここで選びます。','毎日 10時〜16時30分','https://kulturgut.de/shops/schloss-neuschwanstein'],
+['galeria','Galeria Bavaria','ガレリア・バヴァリア','castle','Reichenstraße 37, Füssen','フュッセン駅から徒歩数分の旧市街','鳩時計、オルゴール、灯りのともる家の置物。帰りの列車を待つ間に寄れます。','','https://www.galeria-bavaria.com/'],
+['fmarkt','Markthalle Füssen','フュッセンの屋内市場','castle','Schrannengasse 12, Füssen','旧市街、1483年の穀物倉の中','アルゴイ地方のチーズ、パン、総菜。屋根があるので、列車を待つ間に温まれます。','月〜木 9時30分〜19時、金 22時まで、土 16時まで','https://markthalle-fuessen.de/'],
+['crafts','CRAFTS','クラフツ','castle','Reichenstraße 22, Füssen','通りから奥へ入った中庭','作り手から直接届く革小物と手仕事の品。小さな店で、開く日は週ごとに変わります。','開く日は公式サイトで確認','https://www.craftsfuessen.de/'],
+['rewe','REWE München Airport Center','空港のスーパー（REWE）','airport','Flughafen München, MAC Ebene 3','2つのターミナルの間。誰でも入れます','約1万5千点の大きなスーパー。甘いマスタードやお菓子の買い忘れは、荷物を預ける前にここで。','毎日 5時30分〜23時','https://www.inyourpocket.com/germany/munich/articles/shopping-at-munich-airport-what-to-buy-and-where'],
+['edekat2','Edeka Terminal 2','空港のスーパー（Edeka）','airport','Flughafen München, Terminal 2 Ebene 3','第2ターミナルの到着階','少し小さめのスーパー。日曜も開いています。','毎日 6〜22時','https://www.munich-airport.de/edeka-478043'],
+['ilm','I Love München','I Love München（空港）','airport','Flughafen München, Terminal 2','到着階と、保安検査の後（シェンゲン圏外の搭乗口の近く）','2026年12月に開いた、ミュンヘンの土産専門店。最後の1つを探すときに。','','https://www.munich-airport.com/press-munich-airport-expands-retail-offering-with-new-souvenir-and...-45666793']
 ];
 const WHO=['家族','友人','職場','自分'];
 const GIFTS=[
@@ -324,8 +336,8 @@ castle:{n:'お城と湖',day:'neuschwanstein',lead:'ホーエンシュヴァン�
 fuessen:{n:'フュッセン',day:'neuschwanstein',lead:'駅から10分で回れる小さな旧市街です。2月19日は日没が17時40分ごろなので、城から16時台に戻ると明るいうちに歩けます。',f:[['river',[[47.5596,10.6925],[47.5618,10.6948],[47.5640,10.6985],[47.5653,10.7010],[47.5665,10.7045],[47.5700,10.7080]],'レヒ川',47.5652,10.7035]],p:[
  ['see','フュッセン駅','Bahnhof',47.57026,10.69782,'バスも列車もここから。旧市街へは南へ歩きます。'],
  ['shop2','Reichenstraße','ライヒェン通り',47.5683,10.7000,'絵が描かれた家と、小さな店やカフェが並ぶ歩行者通りです。通りの先に高城が見えます。','','https://www.fuessen.de/kultur/altstadt'],
- ['shop','galeria',47.5677,10.6998],
- ['eat2','Markthalle','市場の建物',47.5681,10.7009,'シュランネン広場にある屋内の市場です。食品の店と小さなバーがあります。','店ごとに違います','https://www.fuessen-altstadt.de/fussgaengerzone'],
+ ['shop','galeria',47.5677,10.6998],['shop','crafts',47.5685,10.7001],
+ ['eat2','Markthalle','市場の建物',47.5681,10.7009,'シュランネン広場にある屋内の市場です。食品の店と小さなバーがあります。','月〜木 9時30分〜19時、金 22時まで、土 16時まで。店ごとに違います','https://markthalle-fuessen.de/'],
  ['shot','fuessen',47.5669,10.6985],
  ['see','聖マング修道院','Kloster St. Mang',47.56635,10.69893,'高城のすぐ下にある、バロック様式の大きな修道院です。教会の前から川へ下りられます。'],
  ['shot','lechfall',47.56202,10.69486]]},
@@ -340,7 +352,7 @@ mountain:{n:'山とアイプ湖',day:'zugspitze',lead:'上りは登山鉄道、�
 salzburg:{n:'ザルツブルク',day:'salzburg',lead:'駅からミラベル庭園、歩行者用の橋、旧市街、城塞の順に歩くと、戻らずに回れます。',f:[['river',[[47.8085,13.0345],[47.8060,13.0372],[47.8035,13.0402],[47.8019,13.0426],[47.8004,13.0455],[47.7988,13.0495],[47.7965,13.0540]],'ザルツァッハ川',47.8068,13.0350]],p:[
  ['shot','mirabell',47.8050,13.0418],['shot','makartsteg',47.80194,13.04222],['shot','getreidegasse',47.8001,13.0428],
  ['see','モーツァルトの生家','Mozarts Geburtshaus',47.8000,13.04355,'黄色い壁に金の文字が目印です。撮るなら、通りの反対側の壁に背中をつけると全体が入ります。'],
- ['shop','fuerst',47.8002,13.0408],['shop','sporer',47.8003,13.0414],['shop','xmas',47.7995,13.0467],
+ ['shop','fuerst',47.8002,13.0408],['shop','sporer',47.8003,13.0414],['shop','kirchtag',47.8002,13.0424],['shop','schatz',47.8000,13.0444],['shop','salz',47.7991,13.0428],['shop','gruen',47.7994,13.0434],['shop','xmas',47.7995,13.0467],
  ['eat','Café Tomaselli',47.7993,13.0459,'ケーキはお盆で運ばれてくるので、見て選べます。メニューが読めなくても困りません。'],
  ['see','カピテル広場','Kapitelplatz',47.79722,13.04694,'金色の大きな球の上に男の人が立つ作品と、その後ろの城塞を一緒に撮れます。'],
  ['eat','Stiftsbäckerei St. Peter',47.7971,13.0458,'城塞の坂の手前です。焼きたての丸いパンを、帰りの列車用に。日曜と月曜は休みです。'],
@@ -419,3 +431,90 @@ eibsee:{n:'アイプ湖',de:'Eibsee',day:'zugspitze',la:47.4558,lo:10.988,img:'e
  q:['この湖の形は、何でできたでしょう。',['大きな山崩れ','火山','人が掘った'],0,'山崩れです。ツークシュピッツェから落ちた大量の岩が、くぼみの形を変えました。'],care:'凍っていても、氷の上には乗らないでください。人が乗っていても安全とは限りません。',alt:'道が凍っていたら、ロープウェイの駅の窓からも湖が見えます。'}
 };
 Object.entries({m2:'frauenkirche',m3:'marienplatz',m5:'market',m6:'garten',f1:'nymphenburg',g1:'nymphenburg',s4:'mirabell',s6:'mozart',s8:'dom',s9:'festung',n6:'castle',n12:'fuessen',z6:'gipfel',z9:'eibsee'}).forEach(([k,v])=>{(NEAR[k]=NEAR[k]||{}).guide=v});
+
+/* 店ごとに買えるもの。[店, 品名, ドイツ語, 値段の下限, 値段の書き方, 種類, ひとこと]
+   値段は2026年12月に、その店かメーカーの公式オンラインショップで確かめたもの。null は未確認 */
+const BKIND={eat:'食べもの',care:'石けん、入浴剤',cute:'雑貨',table:'食器、台所',wear:'身につける'};
+const BUY=[
+['honig','はちみつの小瓶3本セット','3 Mini-Honige',11.9,'11.90€','eat','味の違う3種類。箱入りでそのまま渡せます。'],
+['honig','森のはちみつ','Waldhonig',3.2,'3.20€から','eat','濃い色で、こくのある味。小瓶なら配れます。'],
+['honig','はちみつのあめ','Honig-Guatl',2.7,'2.70€','eat','軽くて割れません。人数が多いときに。'],
+['honig','はちみつのクリーム石けん','Honig Crem-Seife',12,'12.00€','care','家族への贈り物に向く、やさしい香りの石けんです。'],
+['honig','みつろうのリップとハンドクリーム','Lippenbalsam & Handcreme',10.6,'10.60€（2点セット）','care','石けんも入った3点セットは14.30€。'],
+['dm','ハンドクリーム（カミツレ）','Kamill Hand & Nagelcreme',1.65,'1.65€','care','ドイツの家庭の定番。缶入りもあります。'],
+['dm','1回分の入浴剤','Balea Badesalz',.55,'0.55€','care','薄い袋で、10人分でも軽い品です。'],
+['dm','クナイプの入浴剤 600g','Kneipp Badesalz',5.95,'5.95€','care','日本で見かけない香りを探しましょう。重いので1つだけに。'],
+['dm','クナイプの泡の入浴剤 400ml','Kneipp Schaumbad',3.95,'3.95€','care','液体なので預け荷物へ。'],
+['dallmayr','手作りチョコレートの箱','Pralinen „Bayerische Selektion“',27.5,'27.50€（200gの例）','eat','お酒の入っていない組み合わせも選べます。'],
+['dallmayr','コーヒー「プロドモ」','Prodomo',null,'','eat','量り売りの売り場では、磁器のつぼから豆を出してくれます。'],
+['seidl','フラウエン教会の塔のチョコ 9個','Münchner Kuppeln',26,'26.00€','eat','2つの丸い塔をまねた形。中はマシュマロとナッツのクリームです。お酒なし。'],
+['seidl','青と白の箱のチョコ','Bayerische Pralinenmischung',25.8,'25.80€から（10個）','eat','ひし形模様の箱。「alkoholfrei」と書かれた箱はお酒なしです。'],
+['servus','首を振るダックスフント（小）','Wackeldackel klein',19.9,'19.90€','cute','ミュンヘンで愛される犬の置物。大きいものは29.90€。'],
+['servus','豆ジョッキ','Schnaps-Mini-Bierkrug',5.9,'5.90€','table','手のひらに乗る、取っ手つきの小さな器です。'],
+['servus','ダックスフントのマグカップ','Henkeltasse Dackel',12.9,'12.90€','table','民族衣装を着た犬の絵。夫婦で2つそろえられます。'],
+['servus','プレッツェル柄のビールジョッキ','Bierkrug Breze 0,5 l',29.9,'29.90€','table','塩釉の陶器で500ml。250mlの小さい型は24.90€です。'],
+['servus','赤い格子のテーブルクロス（小）','Biergarten-Tischdecke',16.9,'16.90€','table','布なので割れません。'],
+['kustermann','きのこ用の小さなブラシ','Champignonbürste',5.95,'5.95€','table','ぶなの木の柄。レデッカーという専門工房の品です。'],
+['kustermann','プレッツェルなどの抜き型','Ausstechformen',null,'','table','軽くて場所をとりません。品ぞろえは売り場で見てください。'],
+['manufactum','野菜のブラシ','Gemüsebürste',7.9,'7.90€','table','毎日使える道具。長く使えます。'],
+['manufactum','木の石けん皿','Seifenschale',9.9,'9.90€','care','はちみつの石けんと組み合わせると、よい贈り物になります。'],
+['beck','ニンフェンブルクの磁器','Nymphenburg Porzellan',60,'60€から','table','宮廷窯の手作り。小さな飾りの値段で、動物の置物は240€以上です。免税の書類を頼みましょう。'],
+['fcbshop','FCバイエルンのマフラー','FC Bayern Schal',25,'25€','wear','試合の日に巻いて行けます。'],
+['bmwshop','BMWのミニカー 1:43','BMW Miniatur',89,'89€（アートカーの例）','cute','車が好きな人へ。種類で値段が大きく変わります。'],
+['edeka','甘いマスタードのチューブ 100ml','Süßer Hausmachersenf',1.35,'1.35€（メーカー価格）','eat','白ソーセージの味を家で。預け荷物へ。'],
+['fuerst','元祖モーツァルトクーゲル 9個入り','Original Salzburger Mozartkugeln',24.2,'24.20€','eat','箱なしなら10個で23.00€。もちは10〜12週間です。'],
+['fuerst','巨大な玉の入れ物、13個入り','Riesenmozartkugel',33.7,'33.70€','eat','大きな玉の形の箱に、本物が13個入っています。'],
+['fuerst','バッハのサイコロ 10個','Bach Würfel',27,'27.00€','eat','コーヒー、ナッツ、アーモンドの3層。お酒が入っています。'],
+['schatz','シャッツのモーツァルトクーゲル','Schatz-Mozartkugeln',null,'','eat','ナッツの層が2色。フュルストと食べ比べてみてください。'],
+['schatz','卵や木の実の焼き菓子','Busserl',null,'','eat','持ち帰り用の小さなクッキー。割れやすいので手荷物に。'],
+['salz','アルプスの岩塩','Altausseer Bergkern',null,'','eat','オーストリアの山で掘った塩。「塩の城」という街の名にぴったりです。'],
+['salz','塩入りのチョコレート','Salzschokolade',null,'','eat','甘くてしょっぱい板チョコです。'],
+['kirchtag','手作りの長い傘','Stockschirm',null,'','wear','高価なので、値段と免税をレジで確認してから。'],
+['kirchtag','革の手袋','Handschuhe',null,'','wear','旅の間もすぐ使えます。'],
+['gruen','木のおもちゃ','Holzspielzeug',null,'','cute','孫や友人の子どもへ。'],
+['castle','絹のスカーフ','Seidentuch',null,'','wear','軽くて割れず、かばんのすき間に入ります。'],
+['castle','城の絵の磁器と傘','Porzellan & Stockschirm',null,'','table','磁器は手荷物へ、傘は預け荷物へ。'],
+['fmarkt','アルゴイの山のチーズ','Allgäuer Bergkäse',null,'','eat','真空パックは「Vakuumiert, bitte」。預け荷物へ。']
+];
+/* 日ごとの買い物。k は旅程の日 */
+const BUYDAY=[
+['munich','軽くて日もちする物から',['honig','servus','kustermann'],'市場の店は夕方に閉まります。昼食の前後に回りましょう。'],
+['salzburg','ここでしか買えない菓子と塩',['fuerst','schatz','salz'],'駅へ戻る前に買うと、重い荷物を持って歩かずに済みます。'],
+['zugspitze','買い物は休む日',[],'店は少ない日です。山では両手を空けておきます。'],
+['neuschwanstein','城の売店とフュッセンの旧市街',['castle','fmarkt','galeria'],'城の売店は、ツアーの途中で1回だけ通ります。'],
+['fcb','チョコレートとまとめ買い',['seidl','dallmayr','dm'],'日もちの短いものは最後に。エリー・ザイドルは土曜の14時に閉まるので、昼までに寄ります。'],
+['depart','買い忘れは駅と空港で',['edeka','rewe','ilm'],'日曜は街の店が閉まります。中央駅のEdekaと空港の店は開いています。']
+];
+/* 店の札で見るドイツ語 */
+const SHOPW=[['Angebot','お買い得','Sonderangebot も同じ'],['pro 100 g','100グラムの値段','量り売りの札'],['Stück','1個','Stk. と略します'],['alkoholfrei','お酒なし','チョコの箱で確認'],['enthält Alkohol','お酒入り','子どもには注意'],['mindestens haltbar bis','この日まで','日もちの印'],['reduziert','値下げ','冬の売り場に多い札'],['Handgemacht','手作り','von Hand も同じ'],['Nüsse','木の実','アレルギーに注意'],['Ausverkauft','売り切れ','今日はありません']];
+/* 旅の間に閉まっているもの、開くもの。[印, 名前, 期間, 代わり, 公式] */
+const NOW=[
+['ng','城塞のケーブルカー（ザルツブルク）','1月11日〜3月14日','坂を20〜30分歩いて上ります。博物館と部屋は開いています。','https://www.festung-hohensalzburg.at/de/ihr-besuch/oeffnungszeiten'],
+['ng','BMW Weltの中の店','1月7日〜3月27日ごろ','車の展示は見られます。買い物は向かいの博物館の売店へ。','https://www.bmw-welt.com/en.html'],
+['ng','ヘルブルン宮殿と水の仕掛け','3月24日まで冬休み','庭の散歩より、旧市街の大聖堂と博物館に時間を使いましょう。','https://www.salzburg.info/de/sehenswertes/top10/schloss-hellbrunn'],
+['care','ザルツブルクの大聖堂の博物館（DomQuartier）','火曜は休み。絵画館は秋まで閉鎖','そのぶん料金が下がり、大人12€です。','https://www.domquartier.at/en/visit/ticket-prices-hours'],
+['care','マリエン橋（白鳥の城）','雪や氷の日は閉鎖','当日の朝に公式サイトで確認します。城のツアーには影響しません。','https://www.hohenschwangau.de/en'],
+['care','ミュンヘンの美術館','月曜は休み','宮殿のレジデンツは月曜も開いています。','https://www.pinakothek.de/de/besuch'],
+['ok','山の上のそり遊び（ツークシュピッツェ）','雪があれば営業','この冬から、坂の上へ戻る動く歩道が無料で使えます。','https://zugspitze.de/de/Unsere-Bergwelten/Winter/Rodeln'],
+['ok','強いビールの季節','2月12日〜3月20日','レーヴェンブロイケラーで木〜土の18時から。アウグスティーナー・ケラーは19日の17時から始まります。','https://www.munich.travel/en/topics/markets-festivals/munich-strong-beer-season'],
+['care','宝石の見本市 INHORGENTA','2月19〜22日','ミュンヘンのホテルやレストランが混みやすい4日間です。夕食は早めに予約しましょう。','https://messe-muenchen.de/de/veranstaltungen/inhorgenta-munich/']
+];
+/* 予定が変わったとき、時間があいたとき。w は合う場面、x は休みの曜日（0が日曜） */
+const PLB={cold:'寒い、雪が強い',two:'2時間あいた',eve:'夕方から',rest:'足を休めたい',free:'お金をかけずに'};
+const ALT=[
+{n:'レジデンツ（王の宮殿）',de:'Residenz München',c:'munich',w:['cold','two'],h:'毎日 10〜17時（最終入場16時）',p:'10€。宝物館も見るなら15€',t:'日本語の音声ガイドが無料です。バイエルンの王が暮らした部屋と、王冠や宝石の宝物館。雪の日に2時間を使うなら、ここが一番です。',s:['長さ66mの丸天井の広間','宝物館の王冠','金色の小さな劇場は月〜土の14時から（5€）'],u:'https://www.schloesser.bayern.de/deutsch/schloss/objekte/mu_res.htm'},
+{n:'アザム教会',de:'Asamkirche',c:'munich',w:['cold','free','eve'],h:'毎日 9〜18時。金曜だけ13時から',p:'無料',t:'幅8mの小さな教会の中が、金と大理石の彫刻で埋まっています。15分で見られます。',s:['ねじれた柱と天井の絵','朝は入口の上の窓から光が入ります'],u:'https://www.muenchen.de/sehenswuerdigkeiten/kirchen-und-kloester/asamkirche'},
+{n:'アルテ・ピナコテーク',de:'Alte Pinakothek',c:'munich',w:['cold','two','eve'],x:[1],h:'10〜18時。火曜と水曜は20時まで',p:'12€、日曜は4€（4月4日まで特別展の料金）',t:'デューラーの自画像や、ルーベンスの大きな絵がある美術館。火曜と水曜は夕方からでも間に合います。',s:['デューラーの自画像（1500年）','フランス絵画の特別展も同じ券で見られます'],u:'https://www.pinakothek.de/de/besuch'},
+{n:'ドイツ博物館',de:'Deutsches Museum',c:'munich',w:['cold','two'],h:'毎日 9〜17時（最終入場16時30分）',p:'18€',t:'飛行機、船、楽器、時計など、技術の歴史を見る大きな博物館。全部は回れないので、2つか3つに絞ります。',s:['昔の飛行機の展示','楽器の部屋'],u:'https://www.deutsches-museum.de/en/museum-island/visit/opening-hours'},
+{n:'強いビールの宴（レーヴェンブロイケラー）',de:'Starkbierfest im Löwenbräukeller',c:'munich',w:['eve'],x:[0,1,2,3],h:'木 18〜23時、金土 18時〜23時30分',p:'席の予約が必要。料金は公式で確認',t:'冬の終わりだけの濃いビールと、オクトーバーフェストの楽団。アルコールは7%を超えるので、小さいグラスから。',s:['ビールの名前は「Triumphator」','中央駅から地下鉄U1で1駅、Stiglmaierplatz'],u:'https://loewenbraeukeller.com/de/starkbierfest.html'},
+{n:'ダルマイヤーの喫茶',de:'Café-Bistro Dallmayr',c:'munich',w:['rest','cold'],x:[0],h:'店は月〜土 9時30分から。喫茶の時間は公式で確認',p:'メニューで確認',t:'高級食料品店の上の階。買い物の途中で座って、コーヒーとケーキで休めます。',s:['1階の量り売りのコーヒー売り場'],u:'https://www.dallmayr.com/de/delikatessenhaus/cafe-bistro/'},
+{n:'モーツァルトの住居',de:'Mozart-Wohnhaus',c:'salzburg',w:['cold','two'],h:'毎日 9時〜17時30分（最終入場17時）',p:'18€。生家との共通券は25€',t:'17歳から暮らした広い家。生家より部屋が大きく、混みにくい場所です。ミラベル庭園のすぐ南にあります。',s:['モーツァルト自身のピアノ','家族を描いた大きな絵'],u:'https://mozarteum.at/mozart-museen/mozart-wohnhaus'},
+{n:'大司教の宮殿（DomQuartier）',de:'DomQuartier Salzburg',c:'salzburg',w:['cold','two'],x:[2],h:'10〜17時（最終入場16時）。火曜は休み',p:'12€。音声ガイド2€',t:'宮殿の大広間から、大聖堂のパイプオルガンの横まで、建物の中を歩いて回れます。雪の日に城塞の代わりにするならここです。',s:['豪華な大広間','オルガンの階から見下ろす大聖堂'],u:'https://www.domquartier.at/en/visit/ticket-prices-hours'},
+{n:'シャッツの喫茶',de:'Schatz Konditorei',c:'salzburg',w:['rest'],x:[0,1],h:'火〜金 9〜18時、土 8〜17時',p:'メニューで確認',t:'通路の奥の小さな喫茶。丸い大理石の机で、ケーキを見て選べます。',s:['ラズベリーのスフレ','シャッツのクリームケーキ'],u:'https://www.salzburg.info/de/kulinarik-shopping/traditionsbetriebe/konditorei-schatz'},
+{n:'ホーエンシュヴァンガウ城',de:'Schloss Hohenschwangau',c:'neuschwanstein',w:['cold','two'],h:'毎日 10〜16時。ガイドつきのみ',p:'公式の料金表で確認',t:'王が子ども時代を過ごした黄色い城です。日本語の音声ガイドがあり、白鳥の城より落ち着いて見られます。坂も20〜30分と短めです。',s:['白鳥の飾り','王の寝室の星の天井'],u:'https://www.hohenschwangau.de/schloss-hohenschwangau/fuehrungen-1'},
+{n:'バイエルン王家の博物館',de:'Museum der bayerischen Könige',c:'neuschwanstein',w:['cold','rest'],h:'毎日 9〜17時（最終入場16時30分）',p:'公式の料金表で確認',t:'アルプ湖の目の前の暖かい博物館。ツアーの時刻を待つ間に使えます。',s:['湖と2つの城が見える大きな窓'],u:'https://www.hohenschwangau.de/en'},
+{n:'雪の上のそり遊び',de:'Rodeln am Zugspitzplatt',c:'zugspitze',w:['two','free'],h:'貸し出しは食堂Sonnalpinの前の小屋',p:'場所は無料。そりとヘルメットは有料',t:'短くてゆるい家族向けの坂があります。大人も楽しめます。上へは動く歩道で戻れます。',s:['おしりで乗る小さなそり「Zipfelbob」','坂の近くに、ドイツで一番高い所の礼拝堂'],u:'https://zugspitze.de/de/Unsere-Bergwelten/Winter/Rodeln'},
+{n:'山頂の食堂',de:'Panorama 2962',c:'zugspitze',w:['rest','cold'],h:'9〜16時。温かい料理は11〜15時',p:'メニューで確認',t:'窓から4つの国の山が見えます。昼は混むので、11時すぐか13時30分以降が座りやすい時間です。',s:['登山鉄道90年の展示が、同じ建物で無料'],u:'https://zugspitze.de/de/Unsere-Bergwelten/Gastronomie/Panorama-2962'}
+];
+/* ザルツブルク・カードの損得。料金は2026年の冬のもの */
+const SCARD={p:35,items:[['fest','城塞（全部入り、歩いて上る）',14.5],['geb','モーツァルトの生家',18],['woh','モーツァルトの住居',18],['dom','DomQuartier（大司教の宮殿）',12],['bus','市内のバス、1日',5.2]]};
