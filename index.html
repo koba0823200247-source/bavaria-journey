@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Bavaria Journey 旅のしおり</title>
+<meta name="description" content="ミュンヘンを拠点に、冬のバイエルンとザルツブルクを電車で巡るための旅のしおり。">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f0f1fa">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="preload" href="fonts/seed-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a class="mark" href="#home" aria-label="Bavaria Journey ホームへ">BAVARIA JOURNEY</a>
+    <button class="pill round" type="button" data-act="still" id="still" aria-pressed="false" aria-label="立体の動きを止める"><span aria-hidden="true"><b></b><b></b><b></b></span></button>
+    <a class="pill sos" href="#emergency">緊急<i aria-hidden="true"></i></a>
+    <button class="pill menu" type="button" data-act="more" aria-haspopup="dialog"><span>メニュー</span><i aria-hidden="true"></i></button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <noscript><div class="wrap"><h1>緊急時の番号</h1><p>ドイツ：警察 110、救急と消防 112。オーストリア：112。</p><p>旅程などの表示にはJavaScriptが必要です。</p></div></noscript>
+</main>
+<footer class="foot" id="foot"></footer>
+<nav class="tabs" aria-label="下部メニュー" id="tabs"></nav>
+<dialog id="more" aria-label="メニュー"></dialog>
+<dialog id="show" class="show" aria-label="相手に見せる画面"></dialog>
+<dialog id="photo" aria-label="写真"></dialog>
+<dialog id="reel" aria-label="旅の写真を順番に見る"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
