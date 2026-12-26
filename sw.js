@@ -1,6 +1,6 @@
 /* 電波がなくても、しおり本体と写真を開けるようにします */
-const V='bj-2026-12-26u';
-const IMG='hero rathaus rathausturm frauenkirche marienplatz markt garten nymphenburg bmw arena salzburg mirabell getreidegasse mozart festung gipfelkreuz zugspitze seilbahn zahnradbahn marienbruecke sbahn schnitzel weisswurst haxe brezel schmarrn strudel obatzda seife mozartkugel alpsee coloman fuessen lechfall eibsee makartsteg moenchsberg spaetzle nockerl bosna auszogne backhendl rostbratwurst torte alterhof dreifalt petersfriedhof kapuziner ludwigstr'.split(' ').map(x=>`img/${x}.webp`);
+const V='bj-2026-12-26v';
+const IMG='hero rathaus rathausturm frauenkirche marienplatz markt garten nymphenburg bmw arena salzburg mirabell getreidegasse mozart festung gipfelkreuz zugspitze seilbahn zahnradbahn marienbruecke sbahn schnitzel weisswurst haxe brezel schmarrn strudel obatzda seife mozartkugel alpsee coloman fuessen lechfall eibsee makartsteg moenchsberg'.split(' ').map(x=>`img/${x}.webp`);
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(['./','index.html','style.css','data.js','app.js','scene.js','fonts/seed-400.woff2','fonts/seed-700.woff2','img/poster.webp','img/poster-m.webp','manifest.webmanifest',...IMG])).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
