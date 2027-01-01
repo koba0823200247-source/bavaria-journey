@@ -60,7 +60,7 @@ function current(){
 const ck=(id,t)=>`<button class="ck" role="checkbox" aria-checked="${!!S.done[id]}" data-act="done" data-id="${id}" aria-label="${esc(t)}を完了にする" type="button"><i>${ic('check')}</i></button>`;
 const itemLinks=it=>{const a=[];
   if(it.route)a.push(`<a href="#route-${it.route}">乗り方を見る</a>`);if(it.map)a.push(ext(gmap(it.map),'地図'));if(it.url)a.push(ext(...it.url));
-  if(it.spot)a.push(`<a href="#spot-${it.spot}">見どころ</a>`);if(it.food)a.push(`<a href="#food-${it.dk}">この日の食事</a>`);const N=NEAR[it.id];if(N?.guide)a.push(`<a href="#at-${N.guide}"><b>現地で見るポイント</b></a>`);if(N?.shot)a.push(`<a href="#shot-${N.shot}">写真の撮り方</a>`);if(N?.walk)a.push(`<a href="#walk-${N.walk}">歩く地図</a>`);if(N?.shop)a.push(`<a href="#shop-${N.shop}">近くの買い物</a>`);if(N?.wc)a.push(`<a href="#wc-${N.wc}">トイレ</a>`);if(it.page)a.push(`<a href="#${it.page}">観戦と見学</a>`);
+  if(it.spot)a.push(`<a href="#spot-${it.spot}">見どころ</a>`);if(it.food)a.push(`<a href="#food-${it.dk}">この日の食事</a>`);const N=NEAR[it.id];if(N?.guide)a.push(`<a href="#at-${N.guide}"><b>現地で見るポイント</b></a>`);if(N?.shot)a.push(`<a href="#shot-${N.shot}">写真の撮り方</a>`);if(N?.walk)a.push(`<a href="#walk-${N.walk}">歩く地図</a>`);if(N?.shop)a.push(`<a href="#shop-${N.shop}">近くの買い物</a>`);if(N?.wc)a.push(`<a href="#wc-${N.wc}">トイレ</a>`);if(it.fly)a.push('<a href="#fly-icn"><b>乗り継ぎの手順</b></a><a href="#fly-talk">飛行機の英語</a>');if(it.page)a.push(`<a href="#${it.page}">観戦と見学</a>`);
   return a.length?`<div class="links">${a.join('')}</div>`:''};
 const tl=items=>{const f=items.find(i=>!S.done[i.id]);return `<ol class="tl">${items.map(it=>`<li class="${S.done[it.id]?'done':''}">${ck(it.id,it.title)}<details id="n-${it.id}" ${it===f?'open':''}><summary><span><span class="t">${esc(it.t)}${it.dur?` <span class="dur">${esc(it.dur)}</span>`:''}</span><b>${esc(it.title)}</b></span></summary><p>${esc(it.note)}</p>${itemLinks(it)}</details></li>`).join('')}</ol>`};
 /* weather */
@@ -95,7 +95,7 @@ P.home=()=>{
   <div class="duo">${pic(on?d.img:'zugspitze','')}</div></div></div></section>
   <section class="wrap" style="padding-top:0"><div class="big-h"><h2>${chars('5日間')}</h2></div>
   <div class="work">${L.slice(1,6).map(x=>[x.slug,x.img,x.pos,`${x.label}、${fmt(x.date)}`,x.name]).concat([['hidden','alterhof','50% 40%','地元の人の場所','隠れスポット']]).map(([h,im,po,s,t])=>`<a href="#${h}"><figure>${pic(im,'',0,po)}</figure><small>${s}</small><b>${arrow}<span>${esc(t)}</span></b></a>`).join('')}</div></section>
-  <div class="wrap"><nav class="quick" aria-label="すぐ使う案内">${[['food','food','今日どこで食べる？'],['shop','gift','お土産を選ぶ'],['guide','pin','今いる場所の見どころ'],['rain','map','雪の日の行き先'],['wc','wc','トイレを探す'],['phrases','talk','ドイツ語を見せる']].map(([h,i,t])=>`<a href="#${h}">${ic(i)}<b>${t}</b></a>`).join('')}</nav>
+  <div class="wrap"><nav class="quick" aria-label="すぐ使う案内">${[['food','food','今日どこで食べる？'],['shop','gift','お土産を選ぶ'],['guide','pin','今いる場所の見どころ'],['rain','map','雪の日の行き先'],['wc','wc','トイレを探す'],['phrases','talk','ドイツ語を見せる'],['flight','next','飛行機と乗り継ぎ'],['trouble','warn','困ったとき']].map(([h,i,t])=>`<a href="#${h}">${ic(i)}<b>${t}</b></a>`).join('')}</nav>
   <section><div class="head"><h2>天気</h2></div><div class="stack" id="wx">${wxHTML()}</div></section></div>`;
 };
 const add5=(t,m)=>{let [h,k]=t.split(':').map(Number);let x=Math.max(0,h*60+k+m);return String(x/60|0).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};
@@ -202,13 +202,12 @@ function mapSVG(){
 }
 const mapPanel=()=>`<div id="map"><div class="chips" role="group" aria-label="行き先">${Object.keys(LINES).map(k=>`<button class="chip" type="button" data-act="rt" data-k="${k}" aria-pressed="${k===rt}">${{airport:'空港',salzburg:'ザルツブルク',zugspitze:'ツークシュピッツェ',neuschwanstein:'白鳥の城'}[k]}</button>`).join('')}</div>${mapSVG()}<div class="map-p" aria-live="polite"><div><h3>${ROUTES[rt].name}</h3><p>${ROUTES[rt].time}</p>${rt==='salzburg'?'<p class="small">2027年2月7日の夜から7月9日まで、ローゼンハイム経由の線路は工事で閉鎖されます。北を回る迂回列車に乗ります。</p>':''}</div><div class="row"><a class="btn main" href="#route-${rt}">乗り方を見る</a>${rt==='salzburg'?ext(U.sev,'DBの公式案内','btn'):''}</div></div></div>`;
 const boardHTML=()=>`<div class="board" id="board"><table><thead><tr>${BEXP.map((b,i)=>`<th scope="col"><button type="button" data-act="col" data-i="${i}" aria-pressed="${bcol===i}">${b[0]}</button></th>`).join('')}</tr></thead><tbody>${BOARD.map(r=>`<tr><td class="${bcol===0?'hit':''}">${r[0]}${r[5]?`<small>${r[5]}</small>`:''}</td><td class="${bcol===1?'hit':''}">${r[1]}</td><td class="${bcol===2?'hit':''}">${r[2]}<small>${r[3]}</small></td><td class="${bcol===3?'hit':''}">${r[4]}</td></tr>`).join('')}</tbody></table><div class="exp" aria-live="polite"><strong>${BEXP[bcol][0]}（${BEXP[bcol][1]}）</strong><br>${BEXP[bcol][2]}</div></div>`;
-P.transport=()=>`<div class="wrap">${pageH('移動')}
-  <section style="padding-top:26px">${mapPanel()}</section>
-  <section style="padding-top:0">${routeList()}</section>
-  <section style="padding-top:0"><div class="cols"><div><div class="head"><h2>発車標の読み方</h2><p>見出しを押すと、意味が出ます。</p></div>${boardHTML()}<p class="small" style="margin-top:10px">練習用の例です。実際の運行情報ではありません。</p></div>
+P.transport=()=>`<section style="padding-top:0">${mapPanel()}</section>
+  <section style="padding-top:14px">${routeList()}</section>
+  <section><div class="cols"><div><div class="head"><h2>発車標の読み方</h2><p>見出しを押すと、意味が出ます。</p></div>${boardHTML()}<p class="small" style="margin-top:10px">練習用の例です。実際の運行情報ではありません。</p></div>
   <div><details class="em" id="t-buy" open><summary>切符の買い方</summary><ol class="steps"><li><div><h3>旗のマークで英語に変える</h3><p>DBは赤い機械、MVVは青い機械です。</p></div></li><li><div><h3>行き先と人数を選ぶ</h3><p>市内と近郊はMVV、遠くはDB。2人なら「Gruppen-Tageskarte」が安いことが多いです。</p></div></li><li><div><h3>支払って、刻印する</h3><p>日時のない紙の切符は、乗る前に青い機械へ差し込みます。忘れると、切符がないのと同じ扱いです。</p></div></li></ol></details>
   <details class="em" id="t-voc"><summary>駅で見るドイツ語</summary><table class="tb"><tbody>${VOC.map(v=>`<tr><th scope="row" lang="de">${v[0]}<br><span class="small" lang="ja" style="font-weight:400">${v[1]}</span></th><td>${v[2]}</td></tr>`).join('')}</tbody></table></details>
-  <details class="em" id="t-st"><summary>今の運行状況（公式）</summary>${linksHTML([[U.db,'DB 時刻と切符'],[U.dbmap,'DB 運行障害の地図'],[U.mvv,'MVV 市内と近郊'],[U.oebb,'ÖBB オーストリア']])}</details></div></div></section></div>`;
+  <details class="em" id="t-st"><summary>今の運行状況（公式）</summary>${linksHTML([[U.db,'DB 時刻と切符'],[U.dbmap,'DB 運行障害の地図'],[U.mvv,'MVV 市内と近郊'],[U.oebb,'ÖBB オーストリア']])}</details></div></div></section>`;
 P.route=k=>{const r=ROUTES[k];return `<div class="wrap"><div class="page-h long"><a href="#transport" style="min-height:44px;display:inline-flex;align-items:center">移動へ戻る</a><h1><span>${r.name}</span></h1><p>${r.time}<br><span lang="de">${r.de}</span></p></div>
   ${r.warn?`<div style="margin-top:18px">${alertHTML([r.warn[0],r.warn[1],k==='salzburg'?[[U.sev,'DBの公式案内'],[U.oebb,'ÖBB']]:[[U.sbahn,'S-Bahn公式']]])}</div>`:''}
   <section style="padding-top:30px"><div class="two"><div><h2>乗る順番</h2><ol class="line">${r.line.map(([n,s,leg,walk])=>`<li class="${walk?'walk':''}" ><b>${n}</b><p class="small">${s}</p>${leg?`<p class="leg"><strong>${leg[0]}</strong>${leg[1]}</p>`:''}</li>`).join('')}</ol>
@@ -217,6 +216,27 @@ P.route=k=>{const r=ROUTES[k];return `<div class="wrap"><div class="page-h long"
   <div><h3 style="margin-top:12px">切符と料金</h3><p>${r.ticket}</p></div>${r.back?`<div><h3 style="margin-top:8px">帰り</h3><p>${r.back}</p></div>`:''}
   ${r.table?`<table class="tb num"><caption class="small" style="text-align:start;padding-bottom:6px">${r.table.cap}</caption><thead><tr>${r.table.h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.table.r.map(x=>`<tr>${x.map((y,i)=>i?`<td>${y}</td>`:`<th scope="row">${y}</th>`).join('')}</tr>`).join('')}</tbody></table>`:''}
   ${linksHTML(r.links)}<p class="small">時刻と料金は${CHECKED}に確認。番線は当日の発車標が正しい情報です。</p></aside></div></section></div>`};
+/* 飛行機：オフライン保存、仁川の乗り継ぎ、英語 */
+let icn='go',flc='機内食',saved=null;
+const offHTML=()=>{const inLine=/ Line\//i.test(navigator.userAgent),no=!('serviceWorker' in navigator)||location.protocol==='file:',app=matchMedia('(display-mode:standalone)').matches||navigator.standalone;
+  const [c,h,p]=saved?['ok','この端末に保存できました',app?'機内モードでも、このアイコンから開けます。':'次に、ホーム画面に追加してください。']:inLine?['care','LINEの中では保存できません','下のボタンで、SafariかChromeで開き直してください。']:no?['care','この画面では保存できません','SafariかChromeで、家族用のリンクを開いてください。']:['care','保存しています','Wi-Fiにつないだまま、1分ほど待ってください。'];
+  return `<div class="ans off ${c}" id="off" aria-live="polite">${ic(saved?'check':'warn')}<div><h3>${h}</h3><p>${p}</p>${inLine&&!saved?`<a class="btn main" href="${esc(location.href.split(/[?#]/)[0])}?openExternalBrowser=1#flight">ブラウザで開く</a>`:''}</div></div>`};
+const checkSaved=async()=>{try{const k=(await caches.keys()).filter(x=>x.startsWith('bj-'));let ok=false;for(const n of k){const c=await caches.open(n);if(await c.match('index.html')&&await c.match('app.js')&&await c.match('data.js')&&await c.match('img/moenchsberg.webp'))ok=true}saved=ok&&!!(await navigator.serviceWorker.getRegistration())?.active}catch{saved=false}const e=$('#off');if(e)e.outerHTML=offHTML();return saved};
+const tmin=t=>{const [h,m]=String(t||'').split(':').map(Number);return isFinite(h+m)?h*60+m:null};
+const conHTML=()=>{const a=tmin(S.fl?.a),b=tmin(S.fl?.b||'13:30');if(a==null)return '<h3>1便目の到着時刻を入れてください</h3><p>航空券に書いてある、仁川に着く時刻です。</p>';const d=b-a;if(d<=0)return '<h3>時刻を確かめてください</h3><p>2便目より後に着く時刻になっています。</p>';const t=`${d/60|0}時間${d%60?`${d%60}分`:''}`;return d>=240?`<h3>${t}あります</h3><p>目安の4時間を満たしています。</p>`:d>=180?`<h3>${t}です。急ぎましょう</h3><p>目安は4時間以上です。着いたら寄り道をせず、先に2回目のチェックインを。</p>`:`<h3>${t}では短いです</h3><p>目安は4時間以上です。1便目を早い便に変えられるか、航空会社に相談してください。</p>`};
+const icnHTML=()=>`<div id="icn"><div class="chips" role="group" aria-label="行きと帰り">${Object.entries(ICN).map(([k,x])=>`<button class="chip" type="button" data-act="icn" data-k="${k}" aria-pressed="${icn===k}">${x.n}</button>`).join('')}</div><ol class="steps" style="margin-top:16px">${ICN[icn].s.map(([h,p,l,k])=>`<li><div><h3>${h}</h3><p>${p}</p>${l||k?`<div class="links">${k?`<button class="lkb" type="button" data-act="show" data-l="ko" data-g="${esc(k[0])}" data-e="${esc(k[1])}">韓国語で聞く</button>`:''}${l?ext(...l):''}</div>`:''}</div></li>`).join('')}</ol></div>`;
+const flyHTML=()=>`<div id="flyt"><div class="chips" role="group" aria-label="場面">${Object.keys(FLY).map(k=>`<button class="chip" type="button" data-act="flc" data-k="${k}" aria-pressed="${flc===k}">${k}</button>`).join('')}</div><div class="qa">${FLY[flc].map(([q,m,r])=>`<div class="qx">${q?`<p class="q" lang="en">${q}</p><p class="small">${m}</p>`:`<p class="q">${m}</p>`}${r.map(([e,k,j])=>`<div class="rp"><button type="button" data-act="show" data-l="en" data-g="${esc(e)}" data-e="${esc(j)}"><b lang="en">${e}</b><span>${k}</span><small>${j}</small></button>${'speechSynthesis' in self?`<button class="sp" type="button" data-act="say" data-l="en-US" data-t="${esc(e)}" aria-label="${esc(e)}を音声で聞く"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500h3.500L12 5.500v13l-4.500-4H4ZM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></button>`:''}</div>`).join('')}</div>`).join('')}</div></div>`;
+P.flight=()=>`${offHTML()}
+  <details class="em" id="f-off"><summary>機内で開くための準備</summary><ol class="steps"><li><div><h3>ホーム画面に追加する</h3><p>iPhoneはSafariの共有ボタンから、AndroidはChromeのメニューから「ホーム画面に追加」を選びます。</p></div></li><li><div><h3>アイコンから一度開く</h3><p>Wi-Fiのある所で開き、上に「保存できました」と出るのを待ちます。</p></div></li><li><div><h3>出発の前の日に試す</h3><p>機内モードにして、アイコンから開ければ準備完了です。</p></div></li></ol><p class="small">地図、公式サイト、天気は、電波がないと開きません。2人とも、自分のスマートフォンで行ってください。</p></details>
+  <section id="fly-icn"><div class="head"><h2>仁川での乗り継ぎ</h2><p>航空券が別々なので、韓国に入国し、荷物を受け取ってから、もう一度チェックインします。</p></div>
+  <div class="note" style="margin-bottom:16px"><strong>ミュンヘン直行便は、ルフトハンザ LH719</strong><br>2月15日（月） 第1ターミナル 13:30発、18:45着の予定です。便名とターミナルは、必ず航空券で確かめてください。</div>
+  <div class="con"><div class="fg"><label class="f" for="fl-a">1便目が仁川に着く時刻<input id="fl-a" type="time" value="${esc(S.fl?.a||'')}"></label><label class="f" for="fl-b">2便目が出る時刻<input id="fl-b" type="time" value="${esc(S.fl?.b||'13:30')}"></label></div><div class="note" id="con" aria-live="polite">${conHTML()}</div></div>
+  <div style="margin-top:24px">${icnHTML()}</div>
+  <details class="em" id="f-rail"><summary>電車で移動するとき</summary><p>地下1階の空港鉄道（AREX）の各駅停車で1駅、約6分です。1,050ウォンかかり、切符を買う手間があるので、荷物が多い日は無料バスが楽です。</p></details>
+  <details class="em" id="f-late"><summary>1便目が遅れたとき</summary><p>航空券が別々だと、次の便に振り替えてもらえないことがあります。着いたらすぐ、2便目の航空会社のカウンターか電話で相談してください。旅行保険が乗り遅れを補償するかも、出発前に確かめます。</p></details>
+  <details class="em" id="f-batt"><summary>モバイルバッテリーの決まり</summary><p>ルフトハンザは1人2個まで。機内では使うことも充電することもできません。頭上の棚や預ける荷物には入れず、座席の下か前のポケットに置きます。しおりを見るため、乗る前に満充電にしましょう。</p>${linksHTML([['https://business.lufthansagroup.com/gb/en/program/experts/news/power-banks-on-board--updated-regulations-from-january-2026','ルフトハンザの決まり（公式）']])}</details></section>
+  <section id="fly-talk"><div class="head"><h2>飛行機の英語</h2><p>相手の質問の下が、返事です。押すと大きく出ます。</p></div>${flyHTML()}</section>
+  <p class="small" style="margin-top:22px">2027年1月1日に確認。バスの乗り場と時刻は変わることがあります。</p>`;
 /* 食べる */
 let hreg='all',ed='',dc='all',rc='munich',rk='all';const eatOf=id=>RESTS.find(r=>r[11]===id);
 const shut=(r,date)=>r[10].includes(D(date).getUTCDay());
@@ -233,7 +253,7 @@ P.food=()=>`<div class="wrap">${pageH('食べる')}
   <details class="em" id="f-how"><summary>席、水、会計のしかた</summary><ul class="fh"><li>空席には「Ist hier noch frei?」と聞いて座ります。「Stammtisch」は常連の席です。</li><li>水は有料。炭酸入りは「mit」、なしは「still」。</li><li>会計は席で「Zahlen, bitte」。チップは5〜10%を足した額を伝えます。</li></ul></details>
   <p class="small" style="margin-top:18px">時間と値段は${CHECKED}に確認。アレルギーのある方は、注文の前に店に確認してください。</p></section></div>`;
 /* 便利 */
-P.phrases=()=>`<div class="chips" role="group" aria-label="場面">${Object.keys(PH).map(k=>`<button class="chip" type="button" data-act="ph" data-k="${k}" aria-pressed="${k===vocab}">${k}</button>`).join('')}</div>
+P.phrases=()=>`<div class="chips" role="group" aria-label="場面"><a class="chip" style="display:inline-grid;align-content:center" href="#fly-talk">飛行機（英語）</a>${Object.keys(PH).map(k=>`<button class="chip" type="button" data-act="ph" data-k="${k}" aria-pressed="${k===vocab}">${k}</button>`).join('')}</div>
   <div class="phs" style="margin-top:16px">${PH[vocab].map(([j,g,e,k])=>`<div class="ph"><p>${j}</p><p class="g" lang="de">${g}</p><p class="k">${k}</p><div class="row"><button class="btn main" type="button" data-act="show" data-g="${esc(g)}" data-e="${esc(e)}">相手に見せる</button>${'speechSynthesis' in self?`<button class="btn" type="button" data-act="say" data-t="${esc(g)}">音声</button>`:''}</div></div>`).join('')}</div>`;
 P.trouble=()=>`<div><div class="call"><a href="tel:112"><b>112</b><span>救急と消防<br>ドイツ、オーストリア共通</span></a><a href="tel:110"><b>110</b><span>警察（ドイツ）<br>オーストリアでは133</span></a></div>
   <div class="note" style="margin-top:14px">場所、何が起きたか、けが人の数を伝えます。英語で「Ambulance, please」から始めて大丈夫です。</div></div>
@@ -302,8 +322,8 @@ P.tips=()=>`<div><a class="near" href="${gmap('öffentliche Toilette')}" target=
   <h2 class="h3s" style="margin-block:34px 6px">知っていると楽なこと</h2>${TIPS.map(([t,p],i)=>`<details class="em" id="tp-${i}"><summary>${t}</summary><p style="padding-bottom:10px">${p}</p>${i===2?linksHTML([[U.lock,'駅のロッカー（公式）']]):''}</details>`).join('')}`;
 /* router。まとめたページは、上の切り替えで1つずつ見せる */
 const NAV=[['home','ホーム','home'],['itinerary','旅程','cal'],['transport','移動','train'],['see','見る','eye'],['food','食べる','food'],['shop','買う','gift'],['info','便利','talk']];
-const GR={see:[['explore','見どころ'],['hidden','隠れスポット'],['guide','現地ガイド'],['walk','地図と写真'],['now','雪の日・休み']],shop:[['shop','品物'],['shops','店'],['list','リスト'],['customs','持ち帰り・免税']],info:[['phrases','会話'],['tips','トイレ'],['trouble','困ったとき'],['essentials','準備']]};
-const HEAD={see:'見る',shop:'買う',info:'便利'},grpOf=p=>Object.keys(GR).find(g=>GR[g].some(x=>x[0]===p));
+const GR={transport:[['transport','列車'],['flight','飛行機']],see:[['explore','見どころ'],['hidden','隠れスポット'],['guide','現地ガイド'],['walk','地図と写真'],['now','雪の日・休み']],shop:[['shop','品物'],['shops','店'],['list','リスト'],['customs','持ち帰り・免税']],info:[['phrases','会話'],['tips','トイレ'],['trouble','困ったとき'],['essentials','準備']]};
+const HEAD={transport:'移動',see:'見る',shop:'買う',info:'便利'},grpOf=p=>Object.keys(GR).find(g=>GR[g].some(x=>x[0]===p));
 const subHTML=(g,p)=>`<nav class="sub" aria-label="${HEAD[g]}の切り替え">${GR[g].map(([k,t])=>`<a href="#${k}" ${k===p?'aria-current="page"':''}>${t}${k==='list'?`<i id="ln" ${giftN()?'':'hidden'}>${giftN()}</i>`:''}</a>`).join('')}</nav>`;
 let vhash='';/* 別の画面の中で開かれ、URLを変えられないときの行き先 */
 function parse(){
@@ -320,6 +340,7 @@ function parse(){
   if((m=h.match(/^food-(\w+)$/))&&MEALS[m[1]])return go('food',{ed:m[1]});
   if((m=h.match(/^wc-(\w+)$/))&&WC.some(x=>x[0]===m[1]))return go('tips',{wc:m[1]});
   if(/^em-/.test(h))return go('trouble',{to:h});
+  if(/^fly-(icn|talk)$/.test(h))return go('flight',{to:h});
   const al={wc:'tips',emergency:'trouble',help:'phrases',info:'phrases',see:'explore','alt-s':'now',rain:'now',taxfree:'customs'}[h]||h;
   return P[al]&&al!=='route'?go(al,h==='taxfree'?{to:h}:{}):{p:'home',nav:'home'};
 }
@@ -334,7 +355,7 @@ function render(keep){
   $('#tabs').innerHTML=NAV.slice(1,6).map(([k,t,i])=>`<a href="#${k}" ${cur(k)}>${ic(i)}${t}</a>`).join('');$('#foot-l').innerHTML=NAV.map(([k,t])=>`<a href=\"#${k}\">${t}</a>`).join('');document.body.dataset.page=r.p;
   const ni=NAV.findIndex(x=>x[0]===r.nav),nn=NAV[(ni+1)%NAV.length];$('#nextp').innerHTML=r.p==='home'?'':`<a class=\"nextp\" href=\"#${nn[0]}\"><span><small>次のページ</small>${nn[1]}</span>${arrow}</a>`;
   if(keep){$$('#main details').forEach(d=>{const k=d.id||$('summary',d)?.textContent+(d.closest('article')?.id||'');d.open=op.includes(k)});scrollTo(0,y);if(gx&&$('.gifts'))$('.gifts').scrollLeft=gx}
-  else if(r.to){const e=document.getElementById(r.to);if(e){const d=e.matches('details')?e:$('details',e);if(d&&r.to!=='bayern')d.open=true;e.scrollIntoView()}}
+  else if(r.to){const e=document.getElementById(r.to);if(e){const d=e.matches('details')?e:$('details',e);if(d&&!/^(bayern|fly)/.test(r.to))d.open=true;e.scrollIntoView()}}
   else scrollTo(0,0);
   fx(keep);
   $('.chips [aria-pressed=true]')&&$$('.chips').forEach(c=>{const a=$('[aria-pressed=true]',c);if(a)c.scrollLeft=a.offsetLeft-c.offsetLeft-20});
@@ -342,7 +363,7 @@ function render(keep){
 $('#foot').innerHTML=`<div class="wrap"><div id="nextp"></div><div class="foot-g"><div class="stack"><p><strong>情報の確認日 ${CHECKED}</strong><br>時刻、料金、番線は変わります。乗る前、訪ねる前に公式サイトを見てください。</p><p class="small" id="net"></p></div><nav class="foot-l" id="foot-l" aria-label="すべてのページ"></nav><div><details><summary>写真の出典</summary><p class="small" data-credits>${CREDITS.map(c=>`${ext('https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(c[3].replace(/ /g,'_')),c[1])}（${c[2]}）`).join('、')}。Wikimedia Commonsより。大きさを変え、一部を切り抜いて使っています。</p></details></div></div></div>`;
 const net=()=>{let sw=false;try{sw=!!navigator.serviceWorker?.controller}catch{}$('#net').textContent=(navigator.onLine?'オンラインです。':'オフラインです。保存した内容を表示しています。')+(sw?'旅程、移動ガイド、緊急時の案内は、この端末に保存済みです。':'')+(canSave?'':'この画面では、印や入力を保存できません。')};
 let tt;const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)};
-const showBig=(g,e)=>{const d=$('#show');d.innerHTML=`<p class="g" lang="de">${esc(g)}</p><p class="e">${esc(e)}</p><button class="btn main" type="button" data-act="close">閉じる</button>`;d.showModal()};
+const showBig=(g,e,l='de')=>{const d=$('#show');d.innerHTML=`<p class="g" lang="${l}">${esc(g)}</p><p class="e">${esc(e)}</p><button class="btn main" type="button" data-act="close">閉じる</button>`;d.showModal()};
 const A={
   rt(b){rt=b.dataset.k;const y=scrollY;$('#map').outerHTML=mapPanel();scrollTo(0,y);const n=$(`#map [data-k="${rt}"]`);n.parentNode.scrollLeft=n.offsetLeft-n.parentNode.offsetLeft-20;n.focus({preventScroll:true});run()},
   who(b){who=b.dataset.k;render(1);$('.gifts').scrollLeft=0}, city(b){city=b.dataset.k;render(1)},
@@ -376,10 +397,10 @@ const A={
   reel(){const d=$('#reel'),F=days().slice(1,6);d.innerHTML=F.map(x=>`<figure>${pic(x.img,x.name,1,x.pos)}</figure>`).join('')+`<div class="cap" aria-live="polite"></div><div class="ctl"><button class="pill" type="button" data-act="reelgo" data-d="0">${calm?'つづける':'止める'}</button><button class="pill" type="button" data-act="reelgo" data-d="1">次へ</button><div class="prog" aria-hidden="true">${F.map(()=>'<i></i>').join('')}</div><button class="pill" type="button" data-act="close">閉じる</button></div>`;d.classList.toggle('stop',calm);d.showModal();reelAt(0)},
   reelgo(b){const d=$('#reel');if(b.dataset.d==='1')return reelAt((ri+1)%5);const s=d.classList.toggle('stop');b.textContent=s?'つづける':'止める';clearTimeout(rtm);if(!s)rtm=setTimeout(()=>reelAt((ri+1)%5),3000)},
   nav(){$('#more').close()}, close(b){b.closest('dialog').close()},
-  show(b){showBig(b.dataset.g,b.dataset.e)},
+  show(b){showBig(b.dataset.g,b.dataset.e,b.dataset.l)}, icn(b){icn=b.dataset.k;swap('#icn',icnHTML,b)}, flc(b){flc=b.dataset.k;swap('#flyt',flyHTML,b)},
   taxi(){S.hotel.addr||S.hotel.name?showBig(`Bitte zu dieser Adresse: ${[S.hotel.name,S.hotel.addr].filter(Boolean).join(', ')}`,`Please take us to this address. ${S.hotel.phone}`):(toast('先にホテルの名前と住所を入れてください'),$('#h-name').focus())},
   async copy(b){try{await navigator.clipboard.writeText(b.dataset.t);toast('コピーしました')}catch{toast('コピーできませんでした。文字を長押ししてください')}},
-  say(b){const u=new SpeechSynthesisUtterance(b.dataset.t);u.lang='de-DE';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)},
+  say(b){const u=new SpeechSynthesisUtterance(b.dataset.t);u.lang=b.dataset.l||'de-DE';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)},
   rm(b){S.spend.splice(+b.dataset.i,1);save();money()}
 };
 const swap=(q,f,b)=>{const a=b.dataset.act,k=b.dataset.k,X=$$(q+' .chips').map(c=>c.scrollLeft);$(q).outerHTML=f();$$(q+' .chips').forEach((c,i)=>c.scrollLeft=X[i]||0);$(`${q} [data-act=${a}][data-k="${k}"]`).focus({preventScroll:true})};
@@ -394,6 +415,7 @@ document.addEventListener('input',e=>{const t=e.target;
   else if(t.dataset.gift){S.gift[t.dataset.gift]=t.checked?2:1;save();$('#buyl').outerHTML=listHTML();$(`[data-gift="${t.dataset.gift}"]`)?.focus({preventScroll:true})}
   else if(t.dataset.buy){S.buy[+t.dataset.buy].ok=t.checked;save();$('#buyl').outerHTML=listHTML();$(`[data-buy="${t.dataset.buy}"]`)?.focus({preventScroll:true})}
   else if(t.dataset.sc){sc[t.dataset.sc]=t.checked;const k=t.dataset.sc;$('#scard').outerHTML=scHTML();$(`[data-sc="${k}"]`).focus({preventScroll:true})}
+  else if(t.id==='fl-a'||t.id==='fl-b'){S.fl={...S.fl,[t.id.slice(3)]:t.value};save();$('#con').innerHTML=conHTML()}
   else if(t.id==='tax-v')$('#tax-a').innerHTML=taxHTML(t.value);
   else if(t.dataset.h){S.hotel[t.dataset.h]=t.value;save()}
   else if(t.id==='rate'||t.id==='budget'){S[t.id]=t.value;save();money()}
@@ -427,11 +449,11 @@ function lines(){ // スクロールに合わせて動くもの
 let lt=0;addEventListener('scroll',()=>{if(!lt)lt=requestAnimationFrame(()=>{lt=0;lines()})},{passive:true});addEventListener('resize',()=>{ribbon();lines();drawWalk()});document.fonts?.ready.then(()=>{ribbon();lines()});
 /* 見出しの文字が順に起き上がる */
 const hs=new IntersectionObserver(E=>E.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on-ch');hs.unobserve(e.target)}}),{threshold:.3});
-let seen;function fx(keep){tick();ribbon();lines();stage();drawWalk();if(!calm&&!keep)$$('h1,h2').forEach(h=>$('.ch',h)&&hs.observe(h));const m=$('#run');if(m){run();seen?.disconnect();seen=new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){run();o.disconnect()}},{threshold:.4});seen.observe($('#map'))}}
+let seen;function fx(keep){tick();ribbon();lines();stage();drawWalk();if($('#off')&&!saved)checkSaved();if(!calm&&!keep)$$('h1,h2').forEach(h=>$('.ch',h)&&hs.observe(h));const m=$('#run');if(m){run();seen?.disconnect();seen=new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){run();o.disconnect()}},{threshold:.4});seen.observe($('#map'))}}
 /* 開いた最初だけ、数字を数える */
 function loader(){let k=0;try{k=sessionStorage.getItem('bj-in');sessionStorage.setItem('bj-in',1)}catch{}if(k||calm||(location.hash&&location.hash!=='#home'))return;const d=document.createElement('div');d.id='load';d.setAttribute('aria-hidden','true');d.textContent='000';document.body.append(d);const t0=performance.now(),T=900,iv=setInterval(()=>{const p=cl((performance.now()-t0)/T);d.textContent=String(Math.round((1-(1-p)**3)*100)).padStart(3,'0');if(p>=1){clearInterval(iv);d.classList.add('off');setTimeout(()=>d.remove(),850)}},30)}
 addEventListener('hashchange',()=>{$$('dialog[open]').forEach(d=>d.close());render()});
 addEventListener('online',()=>{net();loadWx()});addEventListener('offline',net);
 loader();render();net();loadWx();
-if('serviceWorker' in navigator&&self===top&&/^https?:$/.test(location.protocol)&&!/claude/.test(location.hostname)){navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>setTimeout(net,800)).catch(()=>{})}
+if('serviceWorker' in navigator&&self===top&&/^https?:$/.test(location.protocol)&&!/claude/.test(location.hostname)){navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{setTimeout(net,800);checkSaved();navigator.storage?.persist?.().catch(()=>{})}).catch(()=>{})}
 }
